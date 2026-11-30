@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Attendance Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar (becomes a bottom bar on mobile) -->
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="brand">Campus<b>Roll</b></div>
+      <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+      <button class="nav-btn" data-view="students">Students</button>
+      <button class="nav-btn" data-view="attendance">Attendance</button>
+      <button class="nav-btn" data-view="history">History</button>
+    </nav>
+
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSub">Overview of today's attendance</p>
+        </div>
+        <input type="search" id="search" placeholder="Search name or register number" aria-label="Search students" hidden>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="view">
+        <div class="stats">
+          <div class="stat"><span class="label">Total students</span><strong id="sTotal">0</strong></div>
+          <div class="stat present"><span class="label">Present today</span><strong id="sPresent">0</strong></div>
+          <div class="stat absent"><span class="label">Absent today</span><strong id="sAbsent">0</strong></div>
+          <div class="stat"><span class="label">Overall attendance</span><strong id="sOverall">0%</strong></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h2>Low attendance <small>below 75%</small></h2>
+            <ul id="lowList" class="plain"></ul>
+          </div>
+          <div class="card">
+            <h2>Recent days</h2>
+            <ul id="recentList" class="plain"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section id="view-students" class="view" hidden>
+        <div class="grid-2 students-grid">
+          <div class="card form-card">
+            <h2 id="formTitle">Add student</h2>
+            <form id="studentForm" novalidate>
+              <label class="field">Full name
+                <input type="text" id="fName" maxlength="60" placeholder="e.g. Priya Raman">
+              </label>
+              <label class="field">Register number
+                <input type="text" id="fReg" maxlength="20" placeholder="e.g. 21CS1042">
+              </label>
+              <div class="row">
+                <label class="field">Department
+                  <select id="fDept"></select>
+                </label>
+                <label class="field">Year
+                  <select id="fYear"></select>
+                </label>
+              </div>
+              <p class="error" id="formError" role="alert" hidden></p>
+              <div class="actions">
+                <button type="submit" class="btn" id="saveBtn">Add student</button>
+                <button type="button" class="btn ghost" id="cancelBtn" hidden>Cancel</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <h2>Student list</h2>
+            <ul id="studentList" class="plain"></ul>
+            <p class="empty" id="studentEmpty" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ATTENDANCE -->
+      <section id="view-attendance" class="view" hidden>
+        <div class="card">
+          <div class="toolbar">
+            <label class="inline">Date <input type="date" id="attDate"></label>
+            <button class="btn small" id="markAllBtn">Mark all present</button>
+          </div>
+          <p class="hint" id="attSummary"></p>
+          <ul id="attList" class="plain"></ul>
+          <p class="empty" id="attEmpty" hidden></p>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="view-history" class="view" hidden>
+        <div class="card">
+          <div class="toolbar">
+            <label class="inline">Date <input type="date" id="histDate"></label>
+            <label class="inline">Status
+              <select id="histStatus">
+                <option value="all">All</option>
+                <option value="P">Present</option>
+                <option value="A">Absent</option>
+              </select>
+            </label>
+            <button class="btn ghost small" id="clearHist">Clear filters</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Student</th><th>Register no.</th><th>Status</th></tr></thead>
+              <tbody id="histBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="histEmpty" hidden>No attendance records found.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
